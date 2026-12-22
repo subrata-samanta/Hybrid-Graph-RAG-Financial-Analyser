@@ -1,6 +1,8 @@
-# Graph RAG with Neo4j and LangChain 🚀
+# Hybrid graph RAG for financial analysis with Neo4j and LangChain
 
-This project implements a Graph-based Retrieval Augmented Generation (RAG) system using Neo4j, LangChain, and various LLM techniques to analyze and query Apple Inc.'s 2024 annual report data. 📊
+Ask questions about Apple's 2024 annual report using GraphRAG and vector search together. An LLM extracts entities and relationships from the PDF into a Neo4j knowledge graph, and each question is answered from both the graph and a vector index. Uses LangChain, Groq-hosted Llama 3.3 and Hugging Face embeddings.
+
+The article behind this repo: [Hybrid graph RAG: harnessing graph and vector for financial analysis](https://pub.towardsai.net/hybrid-graph-rag-harnessing-graph-and-vector-for-financial-analysis-72c3a9f1a09d) (Towards AI).
 
 ## Project Overview 🎯
 
@@ -64,7 +66,7 @@ This project combines traditional vector-based retrieval with graph-based knowle
    NEO4J_URI=<your-neo4j-uri>
    NEO4J_USERNAME=<your-username>
    NEO4J_PASSWORD=<your-password>
-   OPENAI_API_KEY=<your-api-key>
+   GROQ_API_KEY=<your-groq-api-key>
    ```
 
 2. **Python Dependencies**: 📦
@@ -117,13 +119,13 @@ The system can handle complex queries about:
 ## Project Structure 📁
 
 ```
-Graph_RAG/
+Hybrid-Graph-RAG-Financial-Analyser/
 ├── graph_documents.pkl       # Cached graph documents
-├── graph_rag.ipynb          # Main notebook
+├── hybrid_graph_rag.ipynb   # Main notebook
+├── hybrid_graph_rag.py      # Same code as a script
 ├── README.md               # This file
-├── Annual Report/          # Source documents
-│   └── NASDAQ_AAPL_2024.pdf
-└── __pycache__/           # Python cache
+└── Annual Report/          # Source documents
+    └── NASDAQ_AAPL_2024.pdf
 ```
 
 ## Best Practices 🌟
@@ -158,3 +160,9 @@ This project is licensed under MIT License.
 - Neo4j team for graph database capabilities
 - LangChain community for the framework
 - HuggingFace for embeddings model
+
+## Related projects
+
+- [RL-Self-Improving-RAG](https://github.com/subrata-samanta/RL-Self-Improving-RAG): RAG with a document ranker trained by policy gradients
+- [Self-Healing-RAG](https://github.com/subrata-samanta/Self-Healing-RAG): corrective RAG with HyDE, reranking and web-search fallback
+- [gemini-multimodal-rag](https://github.com/subrata-samanta/gemini-multimodal-rag): question answering over PDF, PowerPoint, Excel and email with Gemini
